@@ -1,0 +1,241 @@
+/* General Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #000;
+    color: #ccc;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 4rem; font-weight: 700; letter-spacing: 2px; }
+h2 { font-size: 2.5rem; font-weight: 600; }
+h3 { font-size: 1.5rem; font-weight: 500; }
+
+/* Paragraphs */
+p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #ccc;
+    text-align: center;
+}
+
+.about-text p {
+    max-width: 650px; /* limit width for readability */
+    margin: 0 auto 1rem auto;
+}
+
+/* Navbar */
+#navbar {
+    position: fixed;
+    width: 100%;
+    background-color: #000;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 1rem 2rem;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(255,215,0,0.1);
+}
+
+#navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin-left: auto;
+    margin-right: 0;
+    flex-wrap: wrap;
+}
+
+#navbar ul li a {
+    color: #ccc;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#navbar ul li a:hover {
+    color: #FFD700;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: #FFD700;
+    position: absolute;
+    left: 2rem;
+}
+
+/* Hero Section */
+/* Hero Section */
+#hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 0 2rem;
+
+    /* Background image */
+    background-image: url('hero-bg.png'); /* put your image in the same folder */
+    background-size: cover;      
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Black overlay with 50% opacity */
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.93); /* 50% black */
+    z-index: 0;
+}
+
+.hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 1; /* text is above overlay */
+}
+
+/* Hero paragraph spacing */
+.hero-content p {
+    font-size: 1.5rem;
+    margin: 1rem 0 3rem 0; /* spacing to push button down */
+}
+
+.btn {
+    padding: 1rem 2rem;
+    background: linear-gradient(45deg, #FFD700, #C0C0C0);
+    border: none;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+    font-size: 1.1rem;
+}
+
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Sections */
+section {
+    padding: 6rem 2rem;
+    width: 100%;
+    display: block;
+    overflow: hidden;
+}
+
+section:nth-of-type(odd) { background-color: #111; } /* swapped */
+section:nth-of-type(even) { background-color: #000; }
+
+/* Cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.card {
+    background: rgba(255, 215, 0, 0.05);
+    border: 2px solid #FFD700;
+    padding: 2rem;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 260px;
+    max-width: 320px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #FFD700;
+}
+
+/* Lists */
+ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+li {
+    margin-bottom: 0.7rem;
+}
+
+/* Social Buttons */
+.social-links {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.social-btn {
+    padding: 0.8rem 1.5rem;
+    background-color: #222;
+    border: 2px solid #FFD700;
+    border-radius: 6px;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.social-btn:hover {
+    background-color: #FFD700;
+    color: black;
+}
+
+/* Contact Links */
+a.mail-link {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+a.mail-link:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #111;
+    color: #888;
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2rem; }
+    .cards { flex-direction: column; align-items: center; }
+    #navbar ul { justify-content: center; }
+}
